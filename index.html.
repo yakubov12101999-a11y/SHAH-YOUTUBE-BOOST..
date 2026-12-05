@@ -1,0 +1,80 @@
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHAH YOUTUBE BOOST</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101116;color:white;font-family:Arial}
+header{background:#20212b;padding:24px 12px;text-align:center}
+h1{font-size:23px;margin:0}
+h1 span{color:#ff3030}
+main{max-width:600px;margin:auto;padding:15px}
+.card{background:#20222d;padding:18px;border-radius:15px;margin:13px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,textarea{width:100%;padding:13px;background:#30313b;color:white;border:1px solid #555;border-radius:9px;margin:8px 0}
+button{width:100%;padding:14px;background:#ed2929;color:white;border:0;border-radius:10px;font-weight:bold;margin-top:8px}
+.result{white-space:pre-wrap;color:#85e6a3;margin-top:12px}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<header>
+<h1>▶ SHAH <span>YOUTUBE BOOST</span></h1>
+<p>Твой помощник для YouTube</p>
+</header>
+<main>
+<h2>Главная панель</h2>
+<div class="grid">
+<div class="card">👁️<br>Просмотры</div>
+<div class="card">👥<br>Подписчики</div>
+<div class="card">✨<br>SEO продвижение</div>
+<div class="card">📊<br>Статистика</div>
+</div>
+<div class="card">
+<h3>🎬 Генератор названий</h3>
+<input id="topic" placeholder="Тема видео">
+<button onclick="generate()">Создать название</button>
+<div class="result" id="result"></div>
+</div>
+<div class="card">
+<h3># Генератор хештегов</h3>
+<input id="tags" placeholder="Тема видео">
+<button onclick="makeTags()">Создать хештеги</button>
+<div class="result" id="tagresult"></div>
+</div>
+<div class="card">
+<h3>📈 Анализ канала</h3>
+<input id="views" type="number" placeholder="Просмотры">
+<input id="subs" type="number" placeholder="Подписчики">
+<button onclick="analyze()">Анализировать</button>
+<div class="result" id="analysis"></div>
+</div>
+</main>
+<script>
+function generate(){
+let t=document.getElementById('topic').value.trim();
+if(!t)return alert('Введи тему видео');
+document.getElementById('result').textContent=
+'Название: '+t+' 🎵 | Весёлое видео для детей!\n\nОписание: Смотри наши весёлые детские видео! Подписывайся на канал SHAH!\n\nСовет: название должно соответствовать содержанию ролика.';
+}
+function makeTags(){
+let t=document.getElementById('tags').value.trim();
+if(!t)return alert('Введи тему');
+document.getElementById('tagresult').textContent=
+'#дети #детскиепесни #мультфильм #kids #'+t.replace(/\s+/g,'');
+}
+function analyze(){
+let v=Number(document.getElementById('views').value);
+let s=Number(document.getElementById('subs').value);
+if(!Number.isFinite(v)||!Number.isFinite(s)||v<0||s<0)return alert('Введи правильные числа');
+document.getElementById('analysis').textContent=
+'Просмотры: '+v+'\nПодписчики: '+s+'\nПодписчики к просмотрам: '+(v?(s/v*100).toFixed(2)+'%':'Нет данных')+'\n\nСовет: публикуй интересные видео регулярно.';
+}
+</script>
+</body>
+</html>
+
